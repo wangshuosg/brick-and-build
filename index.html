@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brick & Build — Lego Creations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/STLExporter.js"></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">Brick & Build</a>
+      <div class="nav__links">
+        <a href="#sets">Sets</a>
+        <a href="#builder">Builder</a>
+        <a href="#designer">3D</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero__grid" id="heroGrid"></div>
+    <div class="hero__floating-bricks">
+      <div class="float-brick float-brick--1"></div>
+      <div class="float-brick float-brick--2"></div>
+      <div class="float-brick float-brick--3"></div>
+      <div class="float-brick float-brick--4"></div>
+      <div class="float-brick float-brick--5"></div>
+    </div>
+    <div class="hero__content">
+      <div class="hero__spinner" id="heroSpinner">
+        <div class="spinner__face spinner__face--front"></div>
+        <div class="spinner__face spinner__face--back"></div>
+        <div class="spinner__face spinner__face--right"></div>
+        <div class="spinner__face spinner__face--left"></div>
+        <div class="spinner__face spinner__face--top"></div>
+        <div class="spinner__face spinner__face--bottom"></div>
+      </div>
+      <h1 class="hero__title">
+        <span class="hero__title-line">Imagine it.</span>
+        <span class="hero__title-line hero__title-line--accent">Build it.</span>
+      </h1>
+      <p class="hero__sub">Every masterpiece starts with a single click. 1,000+ sets. Infinite possibilities.</p>
+      <a href="#sets" class="btn btn--primary">Explore sets</a>
+    </div>
+  </section>
+
+  <section class="stats" id="stats">
+    <div class="stats__inner">
+      <div class="stat" data-delay="0">
+        <span class="stat__number" data-target="915">0</span>
+        <span class="stat__label">bricks per second</span>
+      </div>
+      <div class="stat" data-delay="200">
+        <span class="stat__number" data-target="28000">0</span>
+        <span class="stat__label">unique pieces</span>
+      </div>
+      <div class="stat" data-delay="400">
+        <span class="stat__number" data-target="1200000000">0</span>
+        <span class="stat__label">bricks produced daily</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sets" id="sets">
+    <div class="sets__inner">
+      <h2 class="section-title">Choose your <span class="text-accent">next build</span></h2>
+      <p class="section-sub">From galaxy-exploring starships to medieval fortresses — find the set that speaks to you.</p>
+      <div class="sets__grid">
+        <article class="set-card" data-theme="creator">
+          <div class="set-card__badge">Best Seller</div>
+          <div class="set-card__brick set-card__brick--1">
+            <div class="set-card__minifig set-card__minifig--1">
+              <div class="minifig__head"></div>
+              <div class="minifig__body"></div>
+              <div class="minifig__legs"></div>
+            </div>
+          </div>
+          <div class="set-card__content">
+            <span class="set-card__tag">Creator</span>
+            <h3 class="set-card__title">Enchanted Treehouse</h3>
+            <div class="set-card__meta">
+              <span class="set-card__pieces">3,696 pcs</span>
+              <span class="set-card__age">12+</span>
+              <span class="set-card__rating">★★★★★</span>
+            </div>
+            <p class="set-card__desc">A three-in-one woodland retreat with a hidden treetop study, lantern-lit canopy, and a mini-doll family. Three builds, one box — rebuild into a lakeside cabin or a bird sanctuary.</p>
+          </div>
+        </article>
+        <article class="set-card" data-theme="technic">
+          <div class="set-card__badge">New</div>
+          <div class="set-card__brick set-card__brick--2">
+            <div class="set-card__minifig set-card__minifig--2">
+              <div class="minifig__head"></div>
+              <div class="minifig__body"></div>
+              <div class="minifig__legs"></div>
+            </div>
+          </div>
+          <div class="set-card__content">
+            <span class="set-card__tag">Technic</span>
+            <h3 class="set-card__title">Porsche 911 RSR</h3>
+            <div class="set-card__meta">
+              <span class="set-card__pieces">1,580 pcs</span>
+              <span class="set-card__age">10+</span>
+              <span class="set-card__rating">★★★★☆</span>
+            </div>
+            <p class="set-card__desc">Race-ready replica with working steering rack, 6-cylinder boxer engine, independent suspension, and a detailed cockpit. The closest thing to building a real race car.</p>
+          </div>
+        </article>
+        <article class="set-card" data-theme="icons">
+          <div class="set-card__badge">Ultimate</div>
+          <div class="set-card__brick set-card__brick--3">
+            <div class="set-card__minifig set-card__minifig--3">
+              <div class="minifig__head"></div>
+              <div class="minifig__body"></div>
+              <div class="minifig__legs"></div>
+            </div>
+          </div>
+          <div class="set-card__content">
+            <span class="set-card__tag">Icons</span>
+            <h3 class="set-card__title">RMS Titanic</h3>
+            <div class="set-card__meta">
+              <span class="set-card__pieces">9,090 pcs</span>
+              <span class="set-card__age">18+</span>
+              <span class="set-card__rating">★★★★★</span>
+            </div>
+            <p class="set-card__desc">Over a metre of maritime history. Three modular sections reveal interior details across 9 decks. The ultimate display piece — and the most rewarding build we've ever engineered.</p>
+          </div>
+        </article>
+        <article class="set-card" data-theme="city">
+          <div class="set-card__badge">Exclusive</div>
+          <div class="set-card__brick set-card__brick--4">
+            <div class="set-card__minifig set-card__minifig--4">
+              <div class="minifig__head"></div>
+              <div class="minifig__body"></div>
+              <div class="minifig__legs"></div>
+            </div>
+          </div>
+          <div class="set-card__content">
+            <span class="set-card__tag">City</span>
+            <h3 class="set-card__title">Galaxy Space Base</h3>
+            <div class="set-card__meta">
+              <span class="set-card__pieces">1,234 pcs</span>
+              <span class="set-card__age">7+</span>
+              <span class="set-card__rating">★★★★★</span>
+            </div>
+            <p class="set-card__desc">A modular moon base with pressurised tunnels, a rover with working suspension, a shuttle with retractable landing gear, and a crew of four astronauts. Mission control, we are go for launch.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="builder" id="builder">
+    <div class="builder__inner">
+      <h2 class="section-title">Stack your <span class="text-accent">own creation</span></h2>
+      <p class="section-sub">Click the bricks below to build your own tower. Every click adds a brick — how high will you go?</p>
+      <div class="builder__area">
+        <div class="builder__tower" id="tower">
+          <div class="tower__platform"></div>
+        </div>
+        <div class="builder__controls">
+          <button class="builder__btn" id="addBrick">+ Add brick</button>
+          <button class="builder__btn builder__btn--reset" id="resetBrick">Clear</button>
+          <span class="builder__count" id="brickCount">0 bricks</span>
+        </div>
+      </div>
+      <div class="builder__palette">
+        <button class="palette__swatch palette__swatch--red active" data-color="red"></button>
+        <button class="palette__swatch palette__swatch--yellow" data-color="yellow"></button>
+        <button class="palette__swatch palette__swatch--green" data-color="green"></button>
+        <button class="palette__swatch palette__swatch--blue" data-color="blue"></button>
+        <button class="palette__swatch palette__swatch--white" data-color="white"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" id="showcase">
+    <div class="showcase__inner">
+      <h2 class="section-title">Built by <span class="text-accent">you</span></h2>
+      <p class="section-sub">See what the Brick & Build community has created this week.</p>
+      <div class="showcase__grid">
+        <div class="showcase__item">
+          <div class="showcase__build showcase__build--castle">
+            <div class="build__tower build__tower--1"></div>
+            <div class="build__tower build__tower--2"></div>
+            <div class="build__wall"></div>
+            <div class="build__gate"></div>
+          </div>
+          <p class="showcase__name">Dragonstone Castle</p>
+          <span class="showcase__author">by brickmaster_42</span>
+        </div>
+        <div class="showcase__item">
+          <div class="showcase__build showcase__build--spaceship">
+            <div class="ship__body"></div>
+            <div class="ship__wing ship__wing--left"></div>
+            <div class="ship__wing ship__wing--right"></div>
+            <div class="ship__cockpit"></div>
+            <div class="ship__flame ship__flame--1"></div>
+            <div class="ship__flame ship__flame--2"></div>
+          </div>
+          <p class="showcase__name">Nebula Cruiser</p>
+          <span class="showcase__author">by space_brick</span>
+        </div>
+        <div class="showcase__item">
+          <div class="showcase__build showcase__build--bot">
+            <div class="bot__head"></div>
+            <div class="bot__eye"></div>
+            <div class="bot__body"></div>
+            <div class="bot__arm bot__arm--left"></div>
+            <div class="bot__arm bot__arm--right"></div>
+            <div class="bot__leg bot__leg--left"></div>
+            <div class="bot__leg bot__leg--right"></div>
+          </div>
+          <p class="showcase__name">Mech-X Prototype</p>
+          <span class="showcase__author">by builder_ollie</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="designer" id="designer">
+    <div class="designer__inner">
+      <h2 class="section-title">3D <span class="text-accent">Designer</span></h2>
+      <p class="section-sub">Design your own LEGO model in 3D. Place bricks on the grid, rotate the view, and export as STL for 3D printing.</p>
+      <div class="designer__layout">
+        <div class="designer__viewport" id="viewport"></div>
+        <div class="designer__panel">
+          <div class="panel__section">
+            <h3 class="panel__title">Brick</h3>
+            <div class="brick-options" id="brickOptions">
+              <button class="brick-opt active" data-w="2" data-l="2">2x2</button>
+              <button class="brick-opt" data-w="1" data-l="1">1x1</button>
+              <button class="brick-opt" data-w="2" data-l="1">2x1</button>
+              <button class="brick-opt" data-w="2" data-l="4">2x4</button>
+              <button class="brick-opt" data-w="4" data-l="4">4x4</button>
+            </div>
+          </div>
+          <div class="panel__section">
+            <h3 class="panel__title">Color</h3>
+            <div class="color-options" id="colorOptions">
+              <button class="color-opt active" style="background:#DA291C" data-color="#DA291C"></button>
+              <button class="color-opt" style="background:#FFD500" data-color="#FFD500"></button>
+              <button class="color-opt" style="background:#00A651" data-color="#00A651"></button>
+              <button class="color-opt" style="background:#0055BF" data-color="#0055BF"></button>
+              <button class="color-opt" style="background:#FFFFFF" data-color="#EEEEEE"></button>
+              <button class="color-opt" style="background:#000000" data-color="#333333"></button>
+              <button class="color-opt" style="background:#FF9800" data-color="#FF9800"></button>
+              <button class="color-opt" style="background:#9C27B0" data-color="#9C27B0"></button>
+            </div>
+          </div>
+          <div class="panel__section">
+            <h3 class="panel__title">Controls</h3>
+            <p class="panel__hint">Click the baseplate to place a brick. Click a brick to remove it. Drag to orbit.</p>
+            <div class="panel__stats">
+              <span class="panel__count" id="placedCount">0 bricks</span>
+              <span class="panel__grid-size">8×8 grid</span>
+            </div>
+          </div>
+          <div class="panel__actions">
+            <button class="panel__btn panel__btn--clear" id="clearBricks">Clear all</button>
+            <button class="panel__btn panel__btn--export" id="exportSTL">Export STL</button>
+          </div>
+          <div class="panel__status" id="exportStatus"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about__inner">
+      <div class="about__stud" id="aboutStud">
+        <div class="stud__glow"></div>
+      </div>
+      <div class="about__text">
+        <h2 class="section-title">Built on <span class="text-accent">imagination</span></h2>
+        <p>Brick & Build started with a single 2x4 on a living room floor — the same red brick that started it all for millions of builders around the world. Today we're a community of dreamers, engineers, and kids-at-heart who believe the best things in life are built by hand.</p>
+        <p>Every set we curate is chosen for one thing: the pure, unfiltered joy of the build. Not the final display, not the resale value — the moment when you're knee-deep in bag number 7, the manual is dog-eared, and that last piece clicks into place with a <em>thwip</em> that makes everything worth it.</p>
+        <div class="about__features">
+          <div class="about__feature">
+            <span class="feature__icon feature__icon--truck"></span>
+            <span>Free shipping on orders over $75</span>
+          </div>
+          <div class="about__feature">
+            <span class="feature__icon feature__icon--leaf"></span>
+            <span>Sustainable packaging from 2025</span>
+          </div>
+          <div class="about__feature">
+            <span class="feature__icon feature__icon--star"></span>
+            <span>10,000+ five-star reviews</span>
+          </div>
+        </div>
+        <a href="#" class="btn btn--secondary">Our story</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="newsletter__inner">
+      <div class="newsletter__bricks" id="newsletterBricks"></div>
+      <h2 class="section-title">Build <span class="text-accent">inspired</span></h2>
+      <p class="section-sub">Get weekly build tips, new set alerts, and exclusive community MOCs straight to your inbox.</p>
+      <form class="newsletter__form" onsubmit="return false;">
+        <input type="email" class="newsletter__input" placeholder="Enter your email" required>
+        <button type="submit" class="btn btn--primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__logo">Brick & Build</div>
+      <div class="footer__links">
+        <a href="#">Sets</a>
+        <a href="#">Builder</a>
+        <a href="#designer">3D</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Shipping</a>
+      </div>
+      <div class="footer__social">
+        <a href="#" class="social__link" aria-label="Instagram">IG</a>
+        <a href="#" class="social__link" aria-label="TikTok">TT</a>
+        <a href="#" class="social__link" aria-label="YouTube">YT</a>
+      </div>
+      <p class="footer__copy">Built brick by brick. &copy; 2026 Brick & Build</p>
+    </div>
+  </footer>
+
+  <div class="falling-bricks" id="fallingBricks"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/designer3d.js"></script>
+</body>
+</html>
