@@ -79,20 +79,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  function updateBrickCount() {
+    const label = t ? t('builder.bricks') : 'bricks';
+    brickCount.textContent = `${brickCounter} ${label}`;
+  }
+
   addBtn.addEventListener('click', () => {
     brickCounter++;
     const brick = document.createElement('div');
     brick.className = `tower-brick color-${selectedColor}`;
     tower.appendChild(brick);
-    brickCount.textContent = `${brickCounter} brick${brickCounter !== 1 ? 's' : ''}`;
+    updateBrickCount();
     brick.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
   resetBtn.addEventListener('click', () => {
     tower.querySelectorAll('.tower-brick').forEach(b => b.remove());
     brickCounter = 0;
-    brickCount.textContent = '0 bricks';
+    updateBrickCount();
   });
+
+  window.onLangChange = () => { updateBrickCount(); };
 
   // ──── Falling bricks ────
   const fallingContainer = document.getElementById('fallingBricks');

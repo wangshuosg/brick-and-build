@@ -187,8 +187,9 @@
   }
 
   function updateCount() {
+    const bricksLabel = typeof t === 'function' ? t('builder.bricks') : 'bricks';
     document.getElementById('placedCount').textContent =
-      placedBricks.length + ' brick' + (placedBricks.length !== 1 ? 's' : '');
+      placedBricks.length + ' ' + bricksLabel;
   }
 
   // ── Raycaster & ground plane ──
@@ -278,13 +279,15 @@
   function exportSTL() {
     const status = document.getElementById('exportStatus');
     if (placedBricks.length === 0) {
-      status.textContent = 'Place at least one brick first';
+      const errMsg = typeof t === 'function' ? t('designer.exportErr') : 'Place at least one brick first';
+    status.textContent = errMsg;
       status.style.color = '#FF6B6B';
       setTimeout(function () { status.textContent = ''; }, 3000);
       return;
     }
 
-    status.textContent = 'Generating STL...';
+    const exportingMsg = typeof t === 'function' ? t('designer.exporting') : 'Generating STL...';
+    status.textContent = exportingMsg;
     status.style.color = '#FFD500';
 
     try {
@@ -313,12 +316,13 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
-      status.textContent = 'Exported ' + placedBricks.length + ' bricks as STL';
+      const okMsg = typeof t === 'function' ? t('designer.exportOk') : 'Exported';
+      status.textContent = okMsg + ' ' + placedBricks.length + ' STL';
       status.style.color = '#00A651';
       setTimeout(function () { status.textContent = ''; }, 4000);
     } catch (e) {
       console.error(e);
-      status.textContent = 'Export failed. Check console.';
+      status.textContent = 'Export failed';
       status.style.color = '#FF6B6B';
     }
   }
